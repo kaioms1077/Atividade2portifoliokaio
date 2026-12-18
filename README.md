@@ -13,4 +13,4 @@ Página web interativa para gerar a tabuada de 1 a 10 de qualquer número inform
 - Interface responsiva
 - 
 ## Autor
-Kaio Moraes Silva — IFMG Campus Ibirité
+Kaio Moraes Silva — IFMG Campus Ibirité https://atv2portifoliokaio.netlify.app/
