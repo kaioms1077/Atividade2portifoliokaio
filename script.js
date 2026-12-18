@@ -1,38 +1,26 @@
-// Aluno: Kaio Moraes Silva
-// Semana EaD 15 - Tabuada
+const inputNum = document.getElementById("num");
+const btnGerar = document.getElementById("gerar");
+const resultado = document.getElementById("resultado");
 
-const inputNumero = document.getElementById('numero');
-const btnGerar = document.getElementById('btnGerar');
-const mensagemErro = document.getElementById('mensagemErro');
-const tituloResultado = document.getElementById('tituloResultado');
-const listaTabuada = document.getElementById('listaTabuada');
+function montarTabuada() {
+  const valor = inputNum.value;
+  resultado.innerHTML = "";
 
-function gerarTabuada() {
-  const valor = inputNumero.value.trim();
-
-  if (valor === '') {
-    mensagemErro.textContent = 'Por favor, digite um número válido.';
-    tituloResultado.textContent = '';
-    listaTabuada.innerHTML = '';
+  if (valor === "") {
+    resultado.innerHTML = '<li class="list-group-item text-danger">Informe um número primeiro.</li>';
     return;
   }
 
-  const numero = Number(valor);
-  mensagemErro.textContent = '';
-  tituloResultado.textContent = `Tabuada do ${numero}:`;
-  listaTabuada.innerHTML = '';
-
+  const n = Number(valor);
   for (let i = 1; i <= 10; i++) {
-    const item = document.createElement('li');
-    item.textContent = `${numero} x ${i} = ${numero * i}`;
-    listaTabuada.appendChild(item);
+    const li = document.createElement("li");
+    li.className = "list-group-item";
+    li.textContent = ${n} x ${i} = ${n * i};
+    resultado.appendChild(li);
   }
 }
 
-btnGerar.addEventListener('click', gerarTabuada);
-
-inputNumero.addEventListener('keypress', function (evento) {
-  if (evento.key === 'Enter') {
-    gerarTabuada();
-  }
+btnGerar.addEventListener("click", montarTabuada);
+inputNum.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") montarTabuada();
 });
